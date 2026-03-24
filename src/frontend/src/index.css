@@ -1,0 +1,101 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+
+    /* TrendMart brand palette */
+    --background: 0.94 0.008 220;
+    --foreground: 0.17 0.02 265;
+    --card: 1 0 0;
+    --card-foreground: 0.17 0.02 265;
+    --popover: 1 0 0;
+    --popover-foreground: 0.17 0.02 265;
+
+    /* Primary = navy */
+    --primary: 0.22 0.07 255;
+    --primary-foreground: 0.985 0 0;
+
+    /* Secondary = light gray surface */
+    --secondary: 0.96 0.005 220;
+    --secondary-foreground: 0.22 0.07 255;
+
+    /* Accent = teal */
+    --accent: 0.45 0.09 195;
+    --accent-foreground: 0.985 0 0;
+
+    /* Muted */
+    --muted: 0.96 0.005 220;
+    --muted-foreground: 0.52 0.02 240;
+
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Border / input */
+    --border: 0.89 0.01 220;
+    --input: 0.89 0.01 220;
+    --ring: 0.45 0.09 195;
+
+    /* Brand custom tokens */
+    --brand-navy: 0.22 0.07 255;
+    --brand-teal: 0.45 0.09 195;
+    --brand-teal-bright: 0.68 0.1 188;
+    --brand-orange: 0.68 0.19 48;
+    --brand-canvas: 0.94 0.008 220;
+
+    /* Charts */
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    /* Sidebar */
+    --sidebar: 0.22 0.07 255;
+    --sidebar-foreground: 0.985 0 0;
+    --sidebar-primary: 0.45 0.09 195;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.28 0.06 255;
+    --sidebar-accent-foreground: 0.985 0 0;
+    --sidebar-border: 0.3 0.06 255;
+    --sidebar-ring: 0.45 0.09 195;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+}
+
+@layer utilities {
+  .cart-slide-enter {
+    animation: cartSlideIn 0.3s ease-out forwards;
+  }
+
+  @keyframes cartSlideIn {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
